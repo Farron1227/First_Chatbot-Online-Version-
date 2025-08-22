@@ -1,0 +1,69 @@
+"""
+Chatbot Template (Online Mode)
+------------------------------
+This Python script connects to OpenAI's GPT model using your API key. 
+You can reuse this template later for projects like Reddit bots, 
+Twitter automation, Facebook integrations, or a personal chatbot.
+
+SETUP INSTRUCTIONS:
+1. Install required libraries:
+      pip install openai python-dotenv
+
+2. Create a `.env` file in the same folder as this script:
+      OPENAI_API_KEY=your_api_key_here
+
+3. Run the program:
+      python main.py
+
+4. Type messages to chat with GPT.
+   Type "quit", "exit", or "bye" to end the program.
+"""
+
+# Import necessary libraries
+from openai import OpenAI        # OpenAI library to interact with GPT models
+from dotenv import load_dotenv   # For loading environment variables from .env file
+import os                        # To access operating system environment variables
+
+# Load environment variables from the .env file
+load_dotenv()
+
+# Get the API key from the environment variables
+api_key = os.getenv("OPENAI_API_KEY")
+
+# Create an OpenAI client with the API key
+client = OpenAI(api_key=api_key)
+
+# Function to send a message to GPT and return the response
+def chat_with_gpt(prompt):
+    """
+    Sends a user prompt to GPT and gets the model's response.
+    
+    Parameters:
+        prompt (str): The text input from the user.
+    
+    Returns:
+        str: The chatbot's response.
+    """
+    response = client.chat.completions.create(
+        model="gpt-3.5-turbo",                  # The GPT model to use
+        messages=[{"role": "user", "content": prompt}]  # User's input as the conversation
+    )
+    # Extract and return the chatbot's reply
+    return response.choices[0].message.content.strip()
+
+# Main program loop
+if __name__ == "__main__":
+    print("The Chatbot is ready! Type 'quit' to exit")
+    
+    # Infinite loop until the user types an exit word
+    while True:
+        user_input = input("You: ")  # Get user input from the terminal
+        
+        # If the user types quit/exit/bye, break the loop
+        if user_input.lower() in ["quit", "exit", "bye"]:
+            print("Chatbot: Goodbye fellow user👋")
+            break
+        
+        # Otherwise, send the input to GPT and print the response
+        response = chat_with_gpt(user_input)
+        print("Chatbot:", response)
